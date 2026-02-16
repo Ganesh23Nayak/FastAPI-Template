@@ -1,0 +1,96 @@
+"""
+CRUD operations for role and permission management
+"""
+from .permission_crud import (
+    create_permission,
+    get_permission_by_id,
+    get_permission_by_name,
+    get_permissions_by_names,
+    get_all_permissions,
+    count_permissions,
+    update_permission,
+    delete_permission,
+    permission_exists,
+    get_permissions_by_ids,
+)
+from .role_crud import (
+    create_role,
+    get_role_by_id,
+    get_role_by_name,
+    get_all_roles,
+    count_roles,
+    update_role,
+    delete_role,
+    role_exists,
+    get_roles_by_ids,
+)
+from .role_permission_crud import (
+    add_permissions_to_role_bulk,
+    assign_permission_to_role,
+    remove_permission_from_role,
+    get_role_permissions,
+    get_permissions_for_role_ids,
+    get_permission_roles,
+    role_has_permission,
+    assign_multiple_permissions_to_role,
+    replace_role_permissions,
+)
+from .user_role_crud import (
+    assign_role_to_user,
+    assign_roles_to_user_bulk,
+    remove_role_from_user,
+    get_user_roles,
+    get_roles_for_user_ids,
+    get_role_users,
+    user_has_role,
+    user_has_role_by_name,
+    user_has_any_role_by_names,
+    get_user_role_assignments,
+    assign_multiple_roles_to_user,
+)
+
+__all__ = [
+    # Permission CRUD
+    "create_permission",
+    "get_permission_by_id",
+    "get_permission_by_name",
+    "get_permissions_by_names",
+    "get_all_permissions",
+    "count_permissions",
+    "update_permission",
+    "delete_permission",
+    "permission_exists",
+    "get_permissions_by_ids",
+    # Role CRUD
+    "create_role",
+    "get_role_by_id",
+    "get_role_by_name",
+    "get_all_roles",
+    "count_roles",
+    "update_role",
+    "delete_role",
+    "role_exists",
+    "get_roles_by_ids",
+    # Role-Permission CRUD
+    "add_permissions_to_role_bulk",
+    "assign_permission_to_role",
+    "remove_permission_from_role",
+    "get_role_permissions",
+    "get_permissions_for_role_ids",
+    "get_permission_roles",
+    "role_has_permission",
+    "assign_multiple_permissions_to_role",
+    "replace_role_permissions",
+    # User-Role CRUD
+    "assign_role_to_user",
+    "assign_roles_to_user_bulk",
+    "remove_role_from_user",
+    "get_user_roles",
+    "get_roles_for_user_ids",
+    "get_role_users",
+    "user_has_role",
+    "user_has_role_by_name",
+    "user_has_any_role_by_names",
+    "get_user_role_assignments",
+    "assign_multiple_roles_to_user",
+]

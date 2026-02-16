@@ -1,0 +1,47 @@
+version: 0.2
+
+# All values from env: set in CodeBuild project or here. Copy this buildspec to any project.
+env:
+  variables:
+    # ECR (required)
+    ECR_REGISTRY: ""          # e.g. 123456789012.dkr.ecr.us-east-1.amazonaws.com
+    ECR_REPO: ""              # e.g. my-app
+    IMAGE_TAG: "latest"
+    AWS_REGION: ""            # e.g. us-west-2
+    # Build context: directory containing Dockerfile (relative to source root). Use "." if buildspec and Dockerfile are in same folder.
+    BUILD_CONTEXT: "."
+    # Artifact name prefix (used for build output name)
+    ARTIFACT_NAME_PREFIX: "app"
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - echo Build started on $(date)
+      - echo ECR_REGISTRY=$ECR_REGISTRY ECR_REPO=$ECR_REPO IMAGE_TAG=$IMAGE_TAG
+      - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+  build:
+    commands:
+      - echo Building Docker image...
+      - |
+        if [ "$BUILD_CONTEXT" = "." ]; then
+          docker build -t $ECR_REPO:$IMAGE_TAG .
+        else
+          cd $BUILD_CONTEXT && docker build -t $ECR_REPO:$IMAGE_TAG .
+        fi
+  post_build:
+    commands:
+      - echo Build completed on $(date)
+      - echo Pushing image to $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG
+      - docker tag $ECR_REPO:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG
+      - docker push $ECR_REGISTRY/$ECR_REPO:$IMAGE_TAG
+
+artifacts:
+  files:
+    - '**/*'
+  name: ${ARTIFACT_NAME_PREFIX}-$(date +%Y-%m-%d)
+
+cache:
+  paths:
+    - '/root/.cache/pip/**/*'
+    - '/opt/venv/**/*'

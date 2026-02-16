@@ -1,0 +1,22 @@
+fastapi[standard]
+
+# Database
+SQLAlchemy
+psycopg2-binary
+
+# Authentication
+python-jose
+bcrypt
+cryptography
+passlib
+
+# Environment
+python-dotenv
+pydantic-settings
+
+
+# Test dependencies (install: pip install -r requirements-test.txt)
+pytest
+pytest-asyncio
+httpx
+
